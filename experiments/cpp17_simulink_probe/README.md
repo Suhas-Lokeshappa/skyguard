@@ -1,6 +1,6 @@
 # SG-FEAS-001 — C++17 / Simulink integration probe
 
-**Status:** Draft; pending execution on a licensed MATLAB/Simulink R2026b host.
+**Status:** PASS on project owner's licensed host; pending team review.
 
 ## Purpose
 
@@ -37,3 +37,28 @@ The function builds the MEX into a temporary directory, creates an unsaved model
 - Console prints `SG-FEAS-001 PASS` only after the assertion succeeds.
 
 Report the result and any errors in issue #2. Do not include license identifiers or secret values. A successful result does not establish real-time or flight-safety properties and does not settle the professor's final SIL interface requirement.
+
+## Execution record — 2026-12-25
+
+| Field | Observed result |
+| --- | --- |
+| Test | SG-FEAS-001 |
+| Host | Native Ubuntu 26.04.1 LTS, x86-64 |
+| MATLAB | R2026b Update 4 (26.2.0) |
+| Simulink | R2026b (26.2) |
+| Compiler | GCC/G++ 14.3.0, configured by MEX |
+| Language standard | C++17, enforced by compile-time assertion |
+| Input | 14 |
+| Expected output | 42 |
+| Observed samples | 42, 42, 42 |
+| Result | PASS |
+
+Evidence: project owner's MATLAB Command Window screenshot, following execution of the probe on the project host. The model screenshot separately shows the three connected blocks. The console reported:
+
+```text
+MEX completed successfully.
+SG-FEAS-001 PASS: compiled ISO C++17 S-function executed.
+Expected: 42; actual samples: [42 42 42]
+```
+
+This is a user-executed feasibility result, not a CI run. The local Git SHA was not captured in the screenshot; the test was run following the instructions for the probe branch. A team reviewer should reproduce the run before merging. License and absolute personal paths are deliberately omitted.
